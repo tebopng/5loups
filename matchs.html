@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matchs et événements – 5LOUPS Volley Saint-Cloud</title>
+  <meta name="description" content="Classement de la poule Loisir Bronze B, prochain match des 5LOUPS et événements du club.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="index.html">
+        <img src="images/logo-5loups.jpg" alt="Logo des 5LOUPS : cinq loups gris autour d'un ballon de volley" width="52" height="52"><span class="nom">5<span>LOUPS</span></span>
+      </a>
+      <input type="checkbox" id="menu-case" class="menu-case">
+      <label for="menu-case" class="menu-bouton" aria-label="Ouvrir le menu">&#9776;</label>
+      <nav class="menu" aria-label="Menu principal">
+        <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="effectif.html">Effectif</a></li>
+        <li><a href="matchs.html" aria-current="page">Matchs</a></li>
+        <li><a href="offres.html">Offres</a></li>
+        <li><a href="informations.html">Informations</a></li>
+        <li><a href="formulaire.html">Formulaire</a></li>
+        <li><a href="faq-contact.html">FAQ / Contact</a></li>
+        <li><a href="credits.html">Crédits</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="bandeau">
+      <div class="conteneur">
+        <h1>Matchs et <span>événements</span></h1>
+        <p>Le classement de la poule, les prochains rendez-vous de l'équipe et la vie du club.</p>
+      </div>
+    </section>
+
+    <!-- Info à la une -->
+    <section class="fond-rose">
+      <div class="conteneur une">
+        <p class="une-etiquette">À la une</p>
+        <div>
+          <h2>Prochain match : lundi 14 décembre</h2>
+          <p><strong>5LOUPS contre Clamart 4</strong>, 3<sup>e</sup> du classement. Un match clé pour conforter notre 2<sup>e</sup> place ! Lieu et horaire communiqués sur <a href="https://www.instagram.com/5loups_/" target="_blank" rel="noopener">Instagram @5loups_</a>.</p>
+        </div>
+        <a class="bouton sombre" href="formulaire.html">Je viens supporter</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="conteneur">
+        <!-- Onglets en HTML et CSS (boutons radio), sans JavaScript -->
+        <div class="onglets">
+          <input type="radio" name="onglet" id="onglet-championnat" checked>
+          <label for="onglet-championnat">Championnat 2026/2027</label>
+          <input type="radio" name="onglet" id="onglet-evenements">
+          <label for="onglet-evenements">Événements</label>
+
+          <div class="panneau" id="panneau-championnat">
+            <h2>Classement après la 7<sup>e</sup> journée</h2>
+            <p>Poule Loisir Bronze B, Hauts-de-Seine.</p>
+            <div class="tableau">
+              <table class="classement">
+                <thead><tr><th>Rang</th><th>Équipe</th><th>Points</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Malakoff</td><td>15</td></tr>
+                  <tr class="nous"><td>2</td><td>5LOUPS</td><td>12</td></tr>
+                  <tr><td>3</td><td>Clamart 4</td><td>11</td></tr>
+                  <tr><td>3</td><td>Antony 4</td><td>11</td></tr>
+                  <tr><td>3</td><td>ACBB 4</td><td>11</td></tr>
+                  <tr><td>6</td><td>Plessis-Robinson 4</td><td>10</td></tr>
+                  <tr><td>6</td><td>Châtillon 2</td><td>10</td></tr>
+                  <tr><td>8</td><td>Fontenay 2</td><td>1</td></tr>
+                  <tr><td>9</td><td>Châtillon 4</td><td>0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Les équipes à égalité de points partagent le même rang ici. Le départage officiel (sets, points marqués) est publié par l'organisateur de la poule.</p>
+          </div>
+
+          <div class="panneau" id="panneau-evenements">
+            <h2>Événements à venir</h2>
+            <article class="carte evenement">
+              <div class="date"><span>15</span>déc.</div>
+              <div class="contenu">
+                <h3>Assemblée générale</h3>
+                <p><strong>Mardi 15 décembre à 19 h 30.</strong> Bilan de la première partie de saison, projets de l'équipe et questions des membres. Toutes et tous sont les bienvenus.</p>
+                <a class="bouton" href="faq-contact.html">Poser une question</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="grille">
+        <div>
+          <h3>5LOUPS</h3>
+          <p>Équipe de volleyball loisir compétition de Saint-Cloud (92). Matchs à domicile au gymnase de la Fouilleuse.</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@5loups.com">contact@5loups.com</a></li>
+            <li><a href="tel:+33666666667">+33 6 66 66 66 67</a></li>
+            <li><a href="https://www.instagram.com/5loups_/" target="_blank" rel="noopener">Instagram @5loups_</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Domicile</h3>
+          <p>Gymnase de la Fouilleuse<br>2 avenue Francis Chaveton<br>92210 Saint-Cloud</p>
+        </div>
+      </div>
+      <p class="bas">© 2026 5LOUPS · <a href="credits.html">Crédits et mentions légales</a> · <a href="credits.html#donnees">Données personnelles</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,411 @@
+/* ==========================================================
+   5LOUPS – Feuille de style unique (partagée par toutes les pages)
+   Couleurs : gris #1e1e1e · rose #fe93bb · fond blanc #ffffff
+   ========================================================== */
+
+/* ---------- 1. Variables et base ---------- */
+:root {
+  --gris: #1e1e1e;
+  --gris-clair: #f2f2f2;
+  --gris-moyen: #6b6b6b;
+  --rose: #fe93bb;
+  --rose-fonce: #c2185b;   /* rose lisible sur fond blanc (liens) */
+  --blanc: #ffffff;
+  --rayon: 10px;
+  --largeur: 1120px;
+  --titre: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --texte: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--texte);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--gris);
+  background: var(--blanc);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--rose-fonce); }
+a:hover { color: var(--gris); }
+
+h1, h2, h3 {
+  font-family: var(--titre);
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: 0 0 0.5rem; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin: 2.5rem 0 1rem; }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+
+/* Marque « griffes » : trois traits roses sous les titres h2 */
+h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 8px;
+  margin-top: 0.6rem;
+  background: repeating-linear-gradient(110deg, var(--rose) 0 10px, transparent 10px 18px);
+}
+
+.conteneur { width: min(100% - 2rem, var(--largeur)); margin-inline: auto; }
+
+/* ---------- 2. En-tête et menu ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--gris);
+  color: var(--blanc);
+  border-bottom: 4px solid var(--rose);
+}
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--blanc);
+  text-decoration: none;
+  font-family: var(--titre);
+  font-size: 1.4rem;
+}
+.marque img { width: 52px; height: 52px; border-radius: 50%; background: var(--blanc); }
+.marque .nom span { color: var(--rose); }
+.marque:hover { color: var(--blanc); }
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+}
+.menu a {
+  display: block;
+  padding: 0.5rem 0.55rem;
+  color: var(--blanc);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+.menu a:hover, .menu a:focus { background: #333; color: var(--rose); }
+.menu a[aria-current="page"] { background: var(--rose); color: var(--gris); }
+
+/* Bouton « burger » (case à cocher, sans JavaScript) – visible seulement sur mobile */
+.menu-case { display: none; }
+.menu-bouton { display: none; cursor: pointer; font-size: 1.8rem; color: var(--rose); padding: 0 0.4rem; }
+
+/* ---------- 3. Boutons d'appel à l'action ---------- */
+.bouton {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--titre);
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--rose);
+  color: var(--gris);
+  border: 3px solid var(--rose);
+  border-radius: var(--rayon);
+  transition: transform 0.15s, background 0.15s;
+}
+.bouton:hover, .bouton:focus { background: var(--gris); color: var(--rose); transform: translateY(-2px); }
+.bouton.secondaire { background: transparent; color: var(--blanc); border-color: var(--blanc); }
+.bouton.secondaire:hover { background: var(--blanc); color: var(--gris); }
+.bouton.sombre { background: var(--gris); color: var(--rose); border-color: var(--gris); }
+.bouton.sombre:hover { background: var(--rose); color: var(--gris); border-color: var(--gris); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+
+/* ---------- 4. Bandeau principal (accueil) ---------- */
+.hero {
+  position: relative;
+  color: var(--blanc);
+  background: var(--gris);
+  overflow: hidden;
+}
+.hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+.hero .conteneur {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 0;
+}
+.hero h1 span { color: var(--rose); }
+.hero .accroche { font-size: 1.25rem; font-weight: 700; color: var(--rose); margin: 0 0 1rem; }
+.hero p { max-width: 38rem; }
+.hero .logo-hero { width: min(340px, 100%); justify-self: center; border-radius: 50%; background: var(--blanc); padding: 10px; box-shadow: 0 0 0 6px var(--rose); }
+
+/* Bandeau de titre des pages intérieures */
+.bandeau {
+  background: var(--gris);
+  color: var(--blanc);
+  padding: 2.5rem 0 2rem;
+  border-bottom: 4px solid var(--rose);
+}
+.bandeau h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+.bandeau h1 span { color: var(--rose); }
+.bandeau p { margin: 0; max-width: 45rem; }
+
+/* ---------- 5. Sections et cartes ---------- */
+main section { padding: 1rem 0 2rem; }
+.fond-gris { background: var(--gris-clair); }
+.fond-rose { background: var(--rose); }
+.fond-sombre { background: var(--gris); color: var(--blanc); }
+.fond-sombre h2 { color: var(--rose); }
+
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+
+.carte {
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  border-top: 6px solid var(--rose);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.carte img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.carte .contenu { padding: 1.2rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+.carte h3 { margin-top: 0; }
+.carte .bouton { margin-top: auto; align-self: flex-start; }
+.prix { font-family: var(--titre); font-size: 1.6rem; margin: 0.3rem 0 0.8rem; }
+.prix small { font-family: var(--texte); font-size: 0.9rem; color: var(--gris-moyen); }
+
+.photo { border-radius: var(--rayon); box-shadow: 8px 8px 0 var(--rose); }
+
+/* Bande d'infos pratiques */
+.infos-pratiques { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 2rem 0; }
+.infos-pratiques div { border-left: 5px solid var(--gris); padding-left: 1rem; }
+.infos-pratiques strong { display: block; font-family: var(--titre); text-transform: uppercase; font-size: 0.95rem; }
+
+/* Encadré d'appel à l'action */
+.appel { text-align: center; padding: 3rem 1rem; }
+.appel h2::after { margin-inline: auto; }
+
+.note { font-size: 0.9rem; color: var(--gris-moyen); }
+.encadre { background: var(--gris-clair); border-left: 6px solid var(--rose); padding: 1rem 1.3rem; border-radius: 0 var(--rayon) var(--rayon) 0; margin: 1.5rem 0; }
+
+/* ---------- 6. Tableaux (page Informations, tarifs, crédits) ---------- */
+.tableau { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+th, td { padding: 0.65rem 0.8rem; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+thead th { background: var(--gris); color: var(--blanc); text-transform: uppercase; font-size: 0.85rem; }
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody th { background: #fff0f5; }
+
+/* Sommaire de la page Informations */
+.sommaire { columns: 2; padding-left: 1.2rem; }
+.sommaire a { font-weight: 600; }
+
+/* ---------- 7. FAQ ---------- */
+details { border: 2px solid var(--gris-clair); border-radius: var(--rayon); margin-bottom: 0.8rem; background: var(--blanc); }
+summary { cursor: pointer; font-weight: 700; padding: 1rem 1.2rem; list-style: none; position: relative; padding-right: 3rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 1.2rem; top: 0.7rem; font-size: 1.5rem; color: var(--rose-fonce); }
+details[open] summary::after { content: "–"; }
+details[open] { border-color: var(--rose); }
+details p { margin: 0; padding: 0 1.2rem 1rem; }
+
+/* ---------- 8. Formulaire ---------- */
+.cadre-form { width: 100%; height: 900px; border: 0; border-radius: var(--rayon); background: var(--gris-clair); }
+
+/* ---------- 9. Pied de page ---------- */
+.pied { background: var(--gris); color: #ccc; margin-top: 3rem; padding: 2.5rem 0 1rem; font-size: 0.95rem; }
+.pied .grille { gap: 2rem; }
+.pied h3 { color: var(--rose); margin-top: 0; }
+.pied a { color: var(--blanc); }
+.pied a:hover { color: var(--rose); }
+.pied ul { list-style: none; padding: 0; margin: 0; }
+.pied .bas { border-top: 1px solid #444; margin-top: 2rem; padding-top: 1rem; text-align: center; font-size: 0.85rem; }
+
+/* ---------- 10. Adaptation mobile (media queries) ---------- */
+@media (max-width: 900px) {
+  .menu-bouton { display: block; }
+  .menu { width: 100%; display: none; }
+  .menu ul { flex-direction: column; padding-bottom: 0.5rem; }
+  .entete .conteneur { flex-wrap: wrap; }
+  .menu-case:checked ~ .menu { display: block; }
+
+  .hero .conteneur, .deux-colonnes { grid-template-columns: 1fr; }
+  .hero .logo-hero { width: 200px; order: -1; }
+  .hero .conteneur { padding: 2.5rem 0; }
+  .sommaire { columns: 1; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  .bouton { width: 100%; text-align: center; }
+  .marque { font-size: 1.15rem; }
+  .marque img { width: 42px; height: 42px; }
+}
+
+/* ---------- 11. Carrousel de l'effectif ---------- */
+.carrousel { position: relative; }
+.carrousel-piste {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.25rem 1.5rem;
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+.carrousel-piste:focus { outline: 3px solid var(--rose); }
+.joueur {
+  flex: 0 0 calc((100% - 3 * 1.2rem) / 4);
+  scroll-snap-align: start;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border-bottom: 6px solid var(--rose);
+}
+.joueur.coach { border-bottom-color: var(--gris); }
+.joueur-photo { position: relative; }
+.joueur-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.numero {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  min-width: 3rem;
+  padding: 0.2rem 0.5rem;
+  text-align: center;
+  font-family: var(--titre);
+  font-size: 1.3rem;
+  background: var(--blanc);
+  color: var(--gris);
+  border-radius: 6px;
+}
+.joueur .contenu { padding: 1rem 1.2rem; }
+.joueur h3 { margin: 0 0 0.2rem; }
+.poste { margin: 0; font-weight: 600; }
+.badge {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 0.1rem 0.6rem;
+  background: var(--rose);
+  color: var(--gris);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.carrousel-fleche {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gris);
+  color: var(--rose);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.carrousel-fleche:hover { background: var(--rose); color: var(--gris); }
+.precedent { left: -18px; }
+.suivant { right: -18px; }
+
+/* ---------- 12. Onglets (page Matchs) ---------- */
+.onglets > input { position: absolute; opacity: 0; pointer-events: none; }
+.onglets > label {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  margin: 1.5rem 0.3rem 0 0;
+  font-family: var(--titre);
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  background: var(--gris-clair);
+  border-radius: var(--rayon) var(--rayon) 0 0;
+  cursor: pointer;
+}
+.onglets > input:checked + label { background: var(--gris); color: var(--rose); }
+.onglets > input:focus-visible + label { outline: 3px solid var(--rose); }
+.panneau { display: none; border-top: 4px solid var(--gris); padding-top: 0.5rem; }
+#onglet-championnat:checked ~ #panneau-championnat,
+#onglet-evenements:checked ~ #panneau-evenements { display: block; }
+
+.classement { min-width: 320px; max-width: 640px; }
+.classement td:first-child, .classement td:last-child { text-align: center; font-weight: 700; }
+.classement tr.nous td { background: var(--rose); font-weight: 800; }
+
+/* Bloc « À la une » */
+.une { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1.5rem 0; }
+.une > div { flex: 1 1 380px; }
+.une h2 { margin: 0 0 0.4rem; }
+.une h2::after { display: none; }
+.une a:not(.bouton) { color: var(--gris); }
+.une-etiquette {
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  background: var(--gris);
+  color: var(--rose);
+  font-family: var(--titre);
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+
+/* Carte d'événement avec date */
+.evenement { flex-direction: row; max-width: 720px; }
+.evenement .date {
+  flex: 0 0 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--gris);
+  color: var(--blanc);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.evenement .date span { font-family: var(--titre); font-size: 2.6rem; color: var(--rose); line-height: 1; }
+
+/* Adaptation mobile des nouveaux blocs */
+@media (max-width: 1100px) {
+  .menu-bouton { display: block; }
+  .menu { width: 100%; display: none; }
+  .menu ul { flex-direction: column; padding-bottom: 0.5rem; }
+  .entete .conteneur { flex-wrap: wrap; }
+  .menu-case:checked ~ .menu { display: block; }
+}
+@media (max-width: 900px) {
+  .joueur { flex-basis: calc((100% - 1.2rem) / 2); }
+  .precedent { left: -6px; }
+  .suivant { right: -6px; }
+}
+@media (max-width: 480px) {
+  .joueur { flex-basis: 78%; }
+  .evenement { flex-direction: column; }
+  .evenement .date { flex-basis: auto; flex-direction: row; gap: 0.5rem; padding: 0.8rem; }
+  .onglets > label { display: block; margin-right: 0; }
+}

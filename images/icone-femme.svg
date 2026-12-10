@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Silhouette de femme">
+  <rect width="200" height="200" fill="#1e1e1e"/>
+  <path d="M100 30c-30 0-46 22-46 50 0 26-6 44-14 56 18 4 38 4 60 4s42 0 60-4c-8-12-14-30-14-56 0-28-16-50-46-50z" fill="#fe93bb"/>
+  <circle cx="100" cy="76" r="30" fill="#ffffff" opacity=".18"/>
+  <path d="M100 122c-40 0-62 26-66 78h132c-4-52-26-78-66-78z" fill="#fe93bb"/>
+</svg>

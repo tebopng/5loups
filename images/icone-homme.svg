@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Silhouette d'homme">
+  <rect width="200" height="200" fill="#1e1e1e"/>
+  <circle cx="100" cy="72" r="36" fill="#fe93bb"/>
+  <path d="M100 116c-42 0-66 24-70 84h140c-4-60-28-84-70-84z" fill="#fe93bb"/>
+</svg>
